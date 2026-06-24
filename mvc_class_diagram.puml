@@ -1,0 +1,239 @@
+@startuml 高校教学管理系统MVC类图
+
+skinparam class {
+    BackgroundColor #f8f9fa
+    BorderColor #495057
+    ArrowColor #495057
+    ArrowFontColor #495057
+}
+
+skinparam stereotype {
+    BackgroundColor #e9ecef
+    BorderColor #ced4da
+}
+
+package "Model层（业务实体）" {
+    class User {
+        -username : String
+        -password : String
+        -userType : int
+        +User()
+        +getUsername() : String
+        +getUserType() : int
+    }
+
+    class Student {
+        -studentId : String
+        -name : String
+        -gender : String
+        -birthday : Date
+        -classId : String
+        +Student()
+        +getStudentId() : String
+        +getName() : String
+        +getClassId() : String
+    }
+
+    class Teacher {
+        -teacherId : String
+        -name : String
+        -gender : String
+        -title : String
+        +Teacher()
+        +getTeacherId() : String
+        +getName() : String
+    }
+
+    class Subject {
+        -subjectId : String
+        -subjectName : String
+        -credit : int
+        -hours : int
+        +Subject()
+        +getSubjectId() : String
+        +getSubjectName() : String
+    }
+
+    class Classes {
+        -classId : String
+        -className : String
+        -majorId : String
+        +Classes()
+        +getClassId() : String
+        +getClassName() : String
+    }
+
+    class Major {
+        -majorId : String
+        -majorName : String
+        +Major()
+        +getMajorId() : String
+        +getMajorName() : String
+    }
+
+    class Score {
+        -scoreId : int
+        -studentId : String
+        -subjectId : String
+        -score : double
+        -semester : String
+        +Score()
+        +getScore() : double
+    }
+
+    class Teaching {
+        -teachingId : int
+        -teacherId : String
+        -subjectId : String
+        -classId : String
+        -semester : String
+        +Teaching()
+    }
+}
+
+package "DAO层（数据访问）" {
+    class UserDAO {
+        +login(username: String, password: String) : User
+    }
+
+    class StudentDAO {
+        +addStudent(student: Student) : void
+        +getAllStudents() : List<Student>
+        +getStudentsByClass(classId: String) : List<Student>
+    }
+
+    class TeacherDAO {
+        +addTeacher(teacher: Teacher) : void
+        +getAllTeachers() : List<Teacher>
+        +getTeacherById(teacherId: String) : Teacher
+    }
+
+    class SubjectDAO {
+        +addSubject(subject: Subject) : void
+        +getAllSubjects() : List<Subject>
+        +getSubjectById(subjectId: String) : Subject
+    }
+
+    class ClassesDAO {
+        +addClass(classes: Classes) : void
+        +getAllClasses() : List<Classes>
+        +getClassById(classId: String) : Classes
+    }
+
+    class MajorDAO {
+        +addMajor(major: Major) : void
+        +getAllMajors() : List<Major>
+    }
+
+    class ScoreDAO {
+        +addScore(score: Score) : void
+        +updateScore(score: Score) : void
+        +getScoresByStudent(studentId: String) : List<Score>
+        +getAverageScore(subjectId: String, classId: String) : Double
+    }
+
+    class TeachingDAO {
+        +getTeachingByTeacher(teacherId: String) : List<Teaching>
+        +getTeachingByClass(classId: String) : List<Teaching>
+    }
+
+    class DBUtil {
+        +getConnection() : Connection
+    }
+}
+
+package "Controller层（Servlet控制器）" {
+    class LoginServlet {
+        +doGet(request, response) : void
+        +doPost(request, response) : void
+    }
+
+    class AdminServlet {
+        +doGet(request, response) : void
+        +doPost(request, response) : void
+    }
+
+    class TeacherServlet {
+        +doGet(request, response) : void
+        +doPost(request, response) : void
+    }
+
+    class StudentServlet {
+        +doGet(request, response) : void
+        +doPost(request, response) : void
+    }
+}
+
+package "View层（JSP视图）" {
+    class "login.jsp" as LoginView
+    class "admin.jsp" as AdminView
+    class "teacher.jsp" as TeacherView
+    class "student.jsp" as StudentView
+    class "admin_students.jsp" as AdminStudentsView
+    class "teacher_input_score.jsp" as TeacherScoreView
+    class "student_scores.jsp" as StudentScoreView
+}
+
+LoginServlet --> UserDAO : 使用
+AdminServlet --> StudentDAO : 使用
+AdminServlet --> TeacherDAO : 使用
+AdminServlet --> SubjectDAO : 使用
+AdminServlet --> ClassesDAO : 使用
+AdminServlet --> MajorDAO : 使用
+AdminServlet --> ScoreDAO : 使用
+TeacherServlet --> TeachingDAO : 使用
+TeacherServlet --> StudentDAO : 使用
+TeacherServlet --> SubjectDAO : 使用
+TeacherServlet --> ScoreDAO : 使用
+StudentServlet --> StudentDAO : 使用
+StudentServlet --> TeachingDAO : 使用
+StudentServlet --> SubjectDAO : 使用
+StudentServlet --> ScoreDAO : 使用
+
+UserDAO --> User : 操作
+StudentDAO --> Student : 操作
+TeacherDAO --> Teacher : 操作
+SubjectDAO --> Subject : 操作
+ClassesDAO --> Classes : 操作
+MajorDAO --> Major : 操作
+ScoreDAO --> Score : 操作
+TeachingDAO --> Teaching : 操作
+
+LoginServlet --> LoginView : 转发
+AdminServlet --> AdminView : 转发
+AdminServlet --> AdminStudentsView : 转发
+TeacherServlet --> TeacherView : 转发
+TeacherServlet --> TeacherScoreView : 转发
+StudentServlet --> StudentView : 转发
+StudentServlet --> StudentScoreView : 转发
+
+UserDAO --> DBUtil : 获取连接
+StudentDAO --> DBUtil : 获取连接
+TeacherDAO --> DBUtil : 获取连接
+SubjectDAO --> DBUtil : 获取连接
+ClassesDAO --> DBUtil : 获取连接
+MajorDAO --> DBUtil : 获取连接
+ScoreDAO --> DBUtil : 获取连接
+TeachingDAO --> DBUtil : 获取连接
+
+note left of User
+  userType: 1-管理员, 2-教师, 3-学生
+end note
+
+note top of LoginServlet
+  处理用户登录请求，验证身份后跳转对应页面
+end note
+
+note top of AdminServlet
+  处理管理员的增删改查操作
+end note
+
+note top of TeacherServlet
+  处理教师的课表查看、成绩录入等操作
+end note
+
+note top of StudentServlet
+  处理学生的课程查询、成绩查看等操作
+end note
+
+@enduml

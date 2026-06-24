@@ -1,0 +1,42 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.example.model.User" %>
+<%
+    User user = (User) session.getAttribute("user");
+    if (user == null || user.getUserType() != 1) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>添加课程</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    .header { background: #333; color: white; padding: 15px 20px; }
+    .header h1 { margin: 0; }
+    .content { padding: 20px; }
+    .back { margin-bottom: 15px; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; }
+    .form-group input { width: 300px; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+    .btn { padding: 8px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>高校教学管理系统 - 添加课程</h1>
+    </div>
+    <div class="content">
+        <div class="back"><a href="AdminServlet?action=subjects">返回课程列表</a></div>
+        <form action="AdminServlet?action=saveSubject" method="post">
+            <div class="form-group"><label>课程编号</label><input type="text" name="subjectId" required></div>
+            <div class="form-group"><label>课程名称</label><input type="text" name="subjectName" required></div>
+            <div class="form-group"><label>学分</label><input type="number" name="credit" required></div>
+            <div class="form-group"><label>学时</label><input type="number" name="hours" required></div>
+            <button type="submit" class="btn">保存</button>
+        </form>
+    </div>
+</body>
+</html>
