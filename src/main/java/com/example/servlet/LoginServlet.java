@@ -30,6 +30,8 @@ public class LoginServlet extends HttpServlet {
                 response.sendRedirect("teacher.jsp");
             } else if (user.getUserType() == 3) {
                 response.sendRedirect("student.jsp");
+            } else if (user.getUserType() == 4) {
+                response.sendRedirect("edu.jsp");
             }
         } else {
             request.setAttribute("error", "用户名或密码错误");

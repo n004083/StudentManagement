@@ -66,6 +66,7 @@ CREATE TABLE IF NOT EXISTS score (
 );
 
 INSERT INTO user VALUES ('admin', 'admin', 1, '管理员');
+INSERT INTO user VALUES ('edu001', 'edu001', 4, '教务员张老师');
 INSERT INTO user VALUES ('t001', 't001', 2, '李教授');
 INSERT INTO user VALUES ('t002', 't002', 2, '王老师');
 INSERT INTO user VALUES ('s001', 's001', 3, '学生A');

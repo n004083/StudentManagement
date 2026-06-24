@@ -46,4 +46,13 @@
         <url-pattern>/StudentServlet</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>EduServlet</servlet-name>
+        <servlet-class>com.example.servlet.EduServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EduServlet</servlet-name>
+        <url-pattern>/EduServlet</url-pattern>
+    </servlet-mapping>
+
 </web-app>

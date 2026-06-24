@@ -119,4 +119,25 @@ public class ScoreDAO {
         }
         return 0;
     }
+
+    public List<Score> getAllScores() {
+        List<Score> scores = new ArrayList<>();
+        String sql = "SELECT * FROM score";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                Score score = new Score();
+                score.setScoreId(rs.getInt("score_id"));
+                score.setStudentId(rs.getString("student_id"));
+                score.setSubjectId(rs.getString("subject_id"));
+                score.setScore(rs.getDouble("score"));
+                score.setSemester(rs.getString("semester"));
+                scores.add(score);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return scores;
+    }
 }
